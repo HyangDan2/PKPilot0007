@@ -1997,7 +1997,7 @@
         if(!markdown.trim())throw Error('내보낼 내용이 없습니다.');
         if(state.exportMetadata && !/^---\n/.test(markdown)) markdown='---\n'+state.exportMetadata+'\n---\n\n'+markdown;
         const base=currentFileName().split(/[\\/]/).pop().replace(/\.(?:md|markdown)$/i,'')||'document';
-        const bundle=await window.PortableExport.buildBundle(markdown,collectImage,base);
+        const bundle=await window.PortableExport.buildBundle(markdown,collectImage,base,{stripMarkdownLinks: $('stripMarkdownLinks')?.checked !== false});
         return {base,bundle};
     }
     async function exportZip() {
@@ -2031,6 +2031,7 @@
     function exportHtml() {
         const clone = el.preview.cloneNode(true);
         clone.querySelectorAll('.md-code-head').forEach((node) => node.remove());
+        if ($('stripMarkdownLinks')?.checked !== false) window.PortableExport.stripHtmlMarkdownLinks(clone);
         clone.querySelectorAll('img').forEach((image) => {
             const raw = image.getAttribute('data-origin-src') || image.getAttribute('src');
             if (!raw) return;
