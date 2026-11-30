@@ -41,7 +41,7 @@
     <script src="js/vendor/jszip.min.js" defer></script>
     <script src="js/paths.js?v=local-import-1" defer></script>
     <script src="js/portable-import.js?v=1" defer></script>
-    <script src="js/portable-export.js?v=4" defer></script>
+    <script src="js/portable-export.js?v=5" defer></script>
     <script src="app.js?v=20261126-local-import-v1" defer></script>
 </head>
 <body>
@@ -130,6 +130,7 @@
                             <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5.6 8.2L10 12.6l4.4-4.4"/></svg>
                         </button>
                         <ul class="menu" id="exportMenu" role="menu" aria-labelledby="btnExportMenu" hidden>
+                            <li role="none"><label style="display:flex;align-items:center;gap:6px;padding:8px;font-size:12px"><input type="checkbox" id="stripMarkdownLinks" checked> 다른 Markdown 문서 링크 제거</label></li>
                             <li role="none"><button type="button" role="menuitem" id="btnExportHtml" data-export="html"><span>HTML로 저장</span><span class="menu-note" aria-hidden="true">.html</span></button></li>
                             <li role="none"><button type="button" role="menuitem" id="btnExportMd" data-export="md"><span>마크다운으로 저장</span><span class="menu-note" aria-hidden="true">.md</span></button></li>
                             <li role="none"><button type="button" role="menuitem" id="btnExportZip" data-export="zip"><span>표준 ZIP으로 저장</span><span class="menu-note" aria-hidden="true">.zip</span></button></li>
