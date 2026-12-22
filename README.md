@@ -11,8 +11,9 @@ scrolls. A slim 52px app bar sits on top (safe-area aware: `height: calc(52px + 
 then the toolbars (`io-bar`, `doc-bar`, `toolbar`), then `.doc-layout` takes every remaining pixel:
 the 264px TOC on the left and the panes on the right, each with its own `overflow-y: auto` scroll
 area. Below 1200px the TOC becomes a drawer above the panes; below 900px the panes become a single
-column with a two-way **쓰기 / 읽기** switch. The preview runs to the pane edge while the running text
-keeps a ~960px measure (`--measure`, 16px/1.95). The editor measures scrolling against the preview
+column with a two-way **쓰기 / 읽기** switch. The preview and its running text run to the pane edge —
+only the side padding stays (16px/1.95, `word-break: keep-all; overflow-wrap: break-word`). The editor
+measures scrolling against the preview
 pane (TOC jumps, `IntersectionObserver` root, the *back to top* button), not the window.
 
 Everything that used to sit above and below the workspace — the intro block, the four help cards, the
@@ -35,7 +36,9 @@ tooltip (17px SVG in a 34px button), so the chrome holds one row down to 320px. 
   On narrow screens the split tab is hidden and the labels read **쓰기 / 읽기**; in 읽기 the
   formatting bar is removed so the document gets every pixel.
 - **Preview** — markdown-it (GFM tables, strikethrough, linkify) + highlight.js + task-list checkboxes.
-  Rendered HTML passes through DOMPurify before it touches the DOM.
+  Rendered HTML passes through DOMPurify before it touches the DOM. Task-list items stay in block flow
+  (`li.task-item` with a 23px left gutter and the checkbox taken out of flow), inline code wraps as plain
+  inline text (no horizontal scrollbar), and only fenced code blocks and `.table-wrap` scroll sideways.
 - **Document head** — the preview opens with an eyebrow (`CATEGORY · DATE`, or `MARKDOWN` for a document
   with no Diary fields), the title, the summary, the tags and a collapsible **FRONTMATTER** card. When the
   Diary title is the same as the document's first heading, the title line is dropped so it is not printed twice.
