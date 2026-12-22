@@ -8,7 +8,7 @@ A single-page Markdown editor that runs entirely in the browser. No backend, no 
 
 The page is an app shell pinned to the viewport — `100vw × 100dvh`, the window itself never
 scrolls. A slim 52px app bar sits on top (safe-area aware: `height: calc(52px + env(safe-area-inset-top))`),
-then the toolbars (`io-bar`, `doc-bar`, `toolbar`), then `.doc-layout` takes every remaining pixel:
+then the toolbars (`doc-bar`, `toolbar`), then `.doc-layout` takes every remaining pixel:
 the 264px TOC on the left and the panes on the right, each with its own `overflow-y: auto` scroll
 area. Below 1200px the TOC becomes a drawer above the panes; below 900px the panes become a single
 column with a two-way **쓰기 / 읽기** switch. The preview and its running text run to the pane edge —
@@ -18,12 +18,14 @@ pane (TOC jumps, `IntersectionObserver` root, the *back to top* button), not the
 
 Everything that used to sit above and below the workspace — the intro block, the four help cards, the
 export bar and the publish panel — now lives behind one icon each: the header `?` opens the help
-dialog, and the io-bar holds open / new post / load / publish / export. `@media print` unpins the
+dialog, and the header's document-tool group (`header-doc-tools`, left of the `.header-div` divider)
+holds open / new post / load / publish / export. `@media print` unpins the
 shell (`height: auto; overflow: visible`) so the whole document prints or saves as PDF with no chrome.
 
-The top bars carry icons only — every control is an SVG button with an `aria-label` and a `title`
-tooltip (17px SVG in a 34px button), so the chrome holds one row down to 320px. The `⚙` gear (between
-`?` and the theme switch) opens the GitHub repository settings.
+The header controls are icons only — every control is an SVG button with an `aria-label` and a `title`
+tooltip (17px SVG in a 32px round button; 32px stays one row down to 320px). The `⚙` gear (between the
+document tools and `?`) opens the GitHub repository settings. On narrow screens the document tools
+shrink in place and the `.brand-app` suffix drops out to make room.
 
 ## Writing
 
@@ -50,29 +52,29 @@ tooltip (17px SVG in a 34px button), so the chrome holds one row down to 320px. 
 
 ## Open
 
-- **File** — the io-bar folder button (or `Ctrl/⌘ + O`) opens `.md / .markdown / .mdown / .txt`; dragging a file
+- **File** — the header folder button (or `Ctrl/⌘ + O`) opens `.md / .markdown / .mdown / .txt`; dragging a file
   onto the page works too. The picker is `multiple` and also takes images, so a document and the images it uses
   can be opened in one go: the images stay in memory by file name / relative path and relative `src` values
   (`./img/a.png`, `assets/b.png`) preview in place.
   UTF-8 is used first and EUC-KR is tried as a fallback. A YAML frontmatter block (`--- … ---`) fills
   title / category / date / slug / tags / summary and only the body goes to the editor; without frontmatter the
   whole file is the body. The FILE bar then shows the file name and a *로컬 파일* badge.
-- **From the repository** — the io-bar download button opens the *기존 글 불러오기* dialog: the repository's posts
+- **From the repository** — the header's load button opens the *기존 글 불러오기* dialog: the repository's posts
   (`GET /repos/{owner}/{repo}/contents/{path}?ref={branch}`, `.md` only, newest first). Picking one loads it
   (`GET` the file, Base64 → UTF-8) and keeps the original `path` + `sha`; the FILE bar shows a *수정 중* badge.
-  *새 글로 전환* (file-plus in the io-bar, shown only for a loaded document) unbinds it and goes back to a new file,
+  *새 글로 전환* (file-plus in the header, shown only for a loaded document) unbinds it and goes back to a new file,
   keeping the body.
 
 ## Export
 
-The io-bar's split button stores the body directly (**마크다운으로 저장**), and its caret opens the named actions:
+The header's split button stores the body directly (**마크다운으로 저장**), and its caret opens the named actions:
 **HTML로 저장**, **마크다운으로 저장** (`.md`), **인쇄 / PDF로 저장**, **마크다운 복사**, **HTML 복사**.
 A document with Diary fields exports as `<date>-<slug>.md`; otherwise as `document.md`. Every conversion happens
 in the browser.
 
 ## Publish
 
-The io-bar upload button opens **저장소에 발행하기**: the top shows the live target badge
+The header upload button opens **저장소에 발행하기**: the top shows the live target badge
 (`대상: {repo} · {branch} · {path}`) straight from the settings, then a **YAML Frontmatter 포함**
 switch. With it ON the title / category / date / slug / tags / summary fields build frontmatter and a
 `<date>-<slug>.md` file name; with it OFF the diary fields fold away and only the file name (optionally

@@ -64,11 +64,11 @@ means one image commit only.
 | Piece | Rule |
 | --- | --- |
 | `body` | `display:flex; flex-direction:column; height:100dvh; overflow:hidden` — the window never scrolls. |
-| `.site-header` | 52px (`calc(52px + env(safe-area-inset-top))` with `padding-top` for the inset). |
-| `.io-bar`, `.doc-bar`, `.toolbar`, `.statusbar` | `flex:none` — they stay put while the panes scroll. |
+| `.site-header` | 52px (`calc(52px + env(safe-area-inset-top))` with `padding-top` for the inset); holds the brand, `.header-doc-tools` (open / new / load / publish / export), `.header-div` and the app tools. |
+| `.doc-bar`, `.toolbar`, `.statusbar` | `flex:none` — they stay put while the panes scroll. |
 | `.doc-layout` | `grid-template-areas: "toc panes"`; below 1200px `"toc" "panes"` with the TOC as a drawer. |
 | `.panes` | `min-height:0` grid; `mode-edit` / `mode-split` / `mode-preview` set `display`. |
-| `#editor`, `#docPreview` | Each panel scrolls itself; `.doc-inner` keeps `--measure: 960px`. |
+| `#editor`, `#docPreview` | Each panel scrolls itself; `.doc-inner` keeps `max-width: none`. |
 | `@media print` | Chrome hidden, `.panes`/`.doc` unpinned, the preview prints whole. |
 
 The view switch is a tablist with `aria-orientation="horizontal"`, roving `tabindex` and

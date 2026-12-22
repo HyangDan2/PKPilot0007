@@ -71,8 +71,8 @@ test('standalone HTML export mirrors full width, keep-all wrapping and the task 
 });
 
 test('index.html cache-busting queries point at this build', () => {
-    assert.match(indexHtml, /style\.css\?v=20261222-fullwidth-tasklist-fix/);
-    assert.match(indexHtml, /app\.js\?v=20261222-fullwidth-tasklist-fix/);
+    assert.match(indexHtml, /style\.css\?v=20261222-header-tools/);
+    assert.match(indexHtml, /app\.js\?v=20261222-header-tools/);
 });
 
 test('markdown-it still renders GFM tables and strikethrough used by the parity rules', () => {
